@@ -1,6 +1,7 @@
 import React from 'react';
 import { FaLinkedin, FaGithub, FaTerminal } from 'react-icons/fa';
 import { SiLeetcode } from 'react-icons/si';
+import { FaXTwitter } from 'react-icons/fa6';
 import { portfolioData } from '../data/portfolioData';
 
 export default function Footer() {
@@ -9,7 +10,7 @@ export default function Footer() {
       <div className="footer-container">
         <h2 className="footer-logo">ABINESH S</h2>
         <p className="footer-tagline">
-          B.Tech AI & Data Science | Full-Stack Development Enthusiast
+          B.Tech AI &amp; Data Science
         </p>
 
         <div className="footer-socials">
@@ -25,10 +26,13 @@ export default function Footer() {
           <a href={portfolioData.personalInfo.socials.kattis} target="_blank" rel="noopener noreferrer" aria-label="Kattis">
             <FaTerminal size={20} title="Kattis Profile" />
           </a>
+          <a href={portfolioData.personalInfo.socials.x} target="_blank" rel="noopener noreferrer" aria-label="X">
+            <FaXTwitter size={19} title="X Profile" />
+          </a>
         </div>
 
         <div className="footer-copyright">
-          <p>&copy; 2026 Abinesh S. All rights reserved.</p>
+          <p>&copy;</p>
         </div>
       </div>
     </footer>

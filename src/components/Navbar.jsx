@@ -7,10 +7,7 @@ const navItems = [
   { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
   { label: 'Skills', href: '#skills' },
-  { label: 'Experience', href: '#experience' },
   { label: 'Projects', href: '#projects' },
-  { label: 'Certifications', href: '#certifications' },
-  { label: 'Achievements', href: '#achievements' },
   { label: 'Contact', href: '#contact' },
   { label: 'Resume', href: '/resume/Abinesh_S_Resume.pdf', isExternal: true },
 ];
@@ -59,8 +56,25 @@ export default function Navbar({ theme, toggleTheme }) {
     <>
       <nav className={`navbar ${scrolled ? 'navbar-scrolled' : ''}`}>
         <div className="navbar-container">
-          <a href="#home" className="navbar-logo">
-            ABINESH S
+          <a
+            href="#home"
+            className="navbar-logo"
+            onClick={(e) => {
+              e.preventDefault();
+              const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+              window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+              setMobileMenuOpen(false);
+            }}
+          >
+            <img
+              src="/favicon.svg"
+              alt="Abinesh S logo"
+              className="navbar-logo-img"
+              width="40"
+              height="40"
+            />
+            <span>ABINESH S</span>
+            <span className="logo-dot" aria-hidden="true" />
           </a>
 
           <div className="navbar-links-desktop">

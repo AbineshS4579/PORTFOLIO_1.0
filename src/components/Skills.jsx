@@ -1,141 +1,106 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { 
-  FaJava, FaHtml5, FaCss3Alt, 
-  FaGitAlt, FaGithub, FaCode, FaChevronRight 
-} from 'react-icons/fa';
-import { SiCplusplus, SiC } from 'react-icons/si';
+import { FaJava, FaGitAlt, FaGithub, FaCubes, FaDatabase, FaSyncAlt } from 'react-icons/fa';
+import { SiC } from 'react-icons/si';
 import { VscAzure } from 'react-icons/vsc';
 import { portfolioData } from '../data/portfolioData';
 
 const getIcon = (name) => {
   switch (name.toLowerCase()) {
-    case 'java': return <FaJava className="skill-icon java" />;
-    case 'c++': return <SiCplusplus className="skill-icon cplusplus" />;
-    case 'c': return <SiC className="skill-icon c" />;
-    case 'html5': return <FaHtml5 className="skill-icon html" />;
-    case 'css3': return <FaCss3Alt className="skill-icon css" />;
-    case 'microsoft azure portal': return <VscAzure className="skill-icon azure" />;
-    case 'git': return <FaGitAlt className="skill-icon git" />;
-    case 'github': return <FaGithub className="skill-icon github" />;
-    default: return <FaCode className="skill-icon" />;
+    case 'java': return <FaJava className="skill-tag-icon" />;
+    case 'oop': return <FaCubes className="skill-tag-icon" />;
+    case 'c': return <SiC className="skill-tag-icon" />;
+    case 'git': return <FaGitAlt className="skill-tag-icon" />;
+    case 'github': return <FaGithub className="skill-tag-icon" />;
+    case 'microsoft azure': return <VscAzure className="skill-tag-icon" />;
+    case 'mysql': return <FaDatabase className="skill-tag-icon" />;
+    default: return null;
   }
 };
 
 export default function Skills() {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.08,
-      }
-    }
-  };
+  const groups = portfolioData.skills.groups || [];
+  const usage = portfolioData.skills.usage || {};
+  const [flipped, setFlipped] = useState({});
 
-  const cardVariants = {
-    hidden: { opacity: 0, y: 25 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } }
+  const toggleCard = (skillName) => {
+    setFlipped((prev) => ({
+      ...prev,
+      [skillName]: !prev[skillName],
+    }));
   };
-
-  const { programming, frontend, cloud, tools, interests } = portfolioData.skills;
 
   return (
-    <section id="skills" className="section">
-      <h2 className="section-title">My Skills</h2>
+    <section id="skills" className="band band-wall">
+      <div className="section-inner">
+        <div className="stacked-heading band-header">
+          <span className="heading-small">Technical</span>
+          <h2 className="heading-big">SKILLS.</h2>
+          <p className="skills-flip-hint">Click or tap any skill card to see where it is used in my project repos.</p>
+        </div>
 
-      <motion.div 
-        className="grid-3"
-        variants={containerVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: "-100px" }}
-      >
-        {/* Programming Languages Card */}
-        <motion.div variants={cardVariants} className="glass-card skill-group-card">
-          <h3>Programming</h3>
-          <div className="skills-list">
-            {programming && programming.map((skill) => (
-              <div key={skill.name} className="skill-item">
-                <div className="skill-detail">
-                  {getIcon(skill.name)}
-                  <span className="skill-name">{skill.name}</span>
-                </div>
-                {skill.level && (
-                  <span className={`skill-level ${skill.level.toLowerCase()}`}>{skill.level}</span>
-                )}
+        <div className="skills-groups-grid">
+          {groups.map((group, idx) => (
+            <motion.div
+              key={group.title}
+              className="skill-group-plate"
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-80px' }}
+              transition={{ duration: 0.45, delay: idx * 0.08 }}
+            >
+              <div className="skill-group-header">
+                <span className="skill-group-index">0{idx + 1}</span>
+                <h3>{group.title}</h3>
               </div>
-            ))}
-          </div>
-        </motion.div>
 
-        {/* Frontend Card */}
-        <motion.div variants={cardVariants} className="glass-card skill-group-card">
-          <h3>Frontend</h3>
-          <div className="skills-list">
-            {frontend && frontend.map((skill) => (
-              <div key={skill.name} className="skill-item">
-                <div className="skill-detail">
-                  {getIcon(skill.name)}
-                  <span className="skill-name">{skill.name}</span>
-                </div>
-                {skill.level && (
-                  <span className={`skill-level ${skill.level.toLowerCase()}`}>{skill.level}</span>
-                )}
-              </div>
-            ))}
-          </div>
-        </motion.div>
+              <div className="open-skills-grid">
+                {group.items.map((skillName) => {
+                  const isFlipped = Boolean(flipped[skillName]);
+                  const detail = usage[skillName] || 'Listed in my portfolio skills.';
 
-        {/* Cloud Card */}
-        <motion.div variants={cardVariants} className="glass-card skill-group-card">
-          <h3>Cloud</h3>
-          <div className="skills-list">
-            {cloud && cloud.map((skill) => (
-              <div key={skill.name} className="skill-item">
-                <div className="skill-detail">
-                  {getIcon(skill.name)}
-                  <span className="skill-name">{skill.name}</span>
-                </div>
-                {skill.level && (
-                  <span className={`skill-level ${skill.level.toLowerCase()}`}>{skill.level}</span>
-                )}
-              </div>
-            ))}
-          </div>
-        </motion.div>
+                  return (
+                    <button
+                      key={skillName}
+                      type="button"
+                      className={`power-card ${isFlipped ? 'is-flipped' : ''}`}
+                      onClick={() => toggleCard(skillName)}
+                      aria-pressed={isFlipped}
+                    >
+                      <span className="power-card-inner">
+                        <span className="power-card-face power-card-front">
+                          <span className="power-card-label">
+                            {getIcon(skillName)}
+                            <span className="open-skill-name">{skillName}</span>
+                          </span>
+                          <span className="power-card-cue" aria-hidden="true">
+                            <FaSyncAlt size={11} />
+                          </span>
+                        </span>
 
-        {/* Tools Card */}
-        <motion.div variants={cardVariants} className="glass-card skill-group-card">
-          <h3>Tools & Dev</h3>
-          <div className="skills-list">
-            {tools && tools.map((skill) => (
-              <div key={skill.name} className="skill-item">
-                <div className="skill-detail">
-                  {getIcon(skill.name)}
-                  <span className="skill-name">{skill.name}</span>
-                </div>
-                {skill.level && (
-                  <span className={`skill-level ${skill.level.toLowerCase()}`}>{skill.level}</span>
-                )}
+                        <span className="power-card-face power-card-back">
+                          <span className="power-card-back-title">{skillName}</span>
+                          <span className="power-card-back-text">{detail}</span>
+                        </span>
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
-            ))}
-          </div>
-        </motion.div>
+            </motion.div>
+          ))}
+        </div>
 
-        {/* Areas of Interest Card */}
-        <motion.div variants={cardVariants} className="glass-card skill-group-card areas-interest-card">
-          <h3>Areas of Interest</h3>
-          <div className="interests-grid">
-            {interests && interests.map((interest) => (
-              <div key={interest} className="interest-item">
-                <FaChevronRight className="interest-arrow" />
-                <span>{interest}</span>
-              </div>
-            ))}
-          </div>
+        <motion.div
+          className="skills-statement-card"
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.45, delay: 0.12 }}
+        >
+          <p>{portfolioData.skills.statement}</p>
         </motion.div>
-      </motion.div>
+      </div>
     </section>
   );
 }
